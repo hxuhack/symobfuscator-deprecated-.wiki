@@ -1,31 +1,31 @@
-source_filename = "matrix.c"
-target datalayout = "e-m:e-i64:64-f80:128-n8:16:32:64-S128"
-target triple = "x86_64-unknown-linux-gnu"
+source_filename = "matrix.c"  
+target datalayout = "e-m:e-i64:64-f80:128-n8:16:32:64-S128"  
+target triple = "x86_64-unknown-linux-gnu"  
 
-; Function Attrs: nounwind uwtable
-define i32** @MM(i32** %mat1, i32** %mat2) #0 {
-entry:
-  %retval = alloca i32**, align 8
-  %mat1.addr = alloca i32**, align 8
-  %mat2.addr = alloca i32**, align 8
-  %m1height = alloca i32, align 4
-  %m2height = alloca i32, align 4
-  %m1width = alloca i32, align 4
-  %m2width = alloca i32, align 4
-  %saved_stack = alloca i8*, align 8
-  %cleanup.dest.slot = alloca i32
-  %i = alloca i32, align 4
-  %j = alloca i32, align 4
-  %ele = alloca i32, align 4
-  %k = alloca i32, align 4
-  store i32** %mat1, i32*** %mat1.addr, align 8
-  store i32** %mat2, i32*** %mat2.addr, align 8
-  store i32 1, i32* %m1height, align 4
-  store i32 1, i32* %m2height, align 4
-  store i32 2, i32* %m1width, align 4
-  store i32 2, i32* %m2width, align 4
-  %0 = load i32, i32* %m1height, align 4
-  %1 = zext i32 %0 to i64
+; Function Attrs: nounwind uwtable  
+define i32** @MM(i32** %mat1, i32** %mat2) #0 {  
+entry:  
+  %retval = alloca i32**, align 8  
+  %mat1.addr = alloca i32**, align 8  
+  %mat2.addr = alloca i32**, align 8  
+  %m1height = alloca i32, align 4  
+  %m2height = alloca i32, align 4  
+  %m1width = alloca i32, align 4  
+  %m2width = alloca i32, align 4  
+  %saved_stack = alloca i8*, align 8  
+  %cleanup.dest.slot = alloca i32  
+  %i = alloca i32, align 4  
+  %j = alloca i32, align 4  
+  %ele = alloca i32, align 4  
+  %k = alloca i32, align 4  
+  store i32** %mat1, i32*** %mat1.addr, align 8  
+  store i32** %mat2, i32*** %mat2.addr, align 8  
+  store i32 1, i32* %m1height, align 4  
+  store i32 1, i32* %m2height, align 4  
+  store i32 2, i32* %m1width, align 4  
+  store i32 2, i32* %m2width, align 4  
+  %0 = load i32, i32* %m1height, align 4  
+  %1 = zext i32 %0 to i64  
   %2 = load i32, i32* %m2width, align 4
   %3 = zext i32 %2 to i64
   %4 = call i8* @llvm.stacksave()
